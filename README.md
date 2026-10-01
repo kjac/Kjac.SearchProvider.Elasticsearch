@@ -187,7 +187,7 @@ Suggestions are generated from the most relevant text fields (all `TextsR1` valu
 builder.Services.Configure<IndexerOptions>(options =>
 {
     // set the source of suggestions to the document name (core constant) and the title and description properties
-    options.SuggestionFields = [Umbraco.Cms.Search.Core.Constants.FieldNames.Name, "title", "description"];
+    options.SuggestionFields = [Umbraco.Cms.Core.Constants.IndexFieldNames.Name, "title", "description"];
 });
 ```
 

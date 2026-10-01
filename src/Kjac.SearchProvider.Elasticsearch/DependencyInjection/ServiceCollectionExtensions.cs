@@ -2,7 +2,7 @@
 using Kjac.SearchProvider.Elasticsearch.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Umbraco.Cms.Search.Core.Services;
+using Umbraco.Cms.Core.Search;
 
 namespace Kjac.SearchProvider.Elasticsearch.DependencyInjection;
 

@@ -4,16 +4,15 @@ using Elastic.Clients.Elasticsearch.IndexManagement;
 using Elastic.Clients.Elasticsearch.QueryDsl;
 using Microsoft.Extensions.Logging;
 using Umbraco.Cms.Core.Models;
-using Umbraco.Cms.Search.Core.Models.Indexing;
 using Kjac.SearchProvider.Elasticsearch.Configuration;
 using Kjac.SearchProvider.Elasticsearch.Constants;
 using Kjac.SearchProvider.Elasticsearch.Extensions;
 using Microsoft.Extensions.Options;
+using Umbraco.Cms.Core.Extensions;
+using Umbraco.Cms.Core.Search.Indexing;
 using Umbraco.Cms.Core.Sync;
-using Umbraco.Cms.Search.Core.Extensions;
 using Umbraco.Extensions;
-using HealthStatus = Umbraco.Cms.Search.Core.Models.Indexing.HealthStatus;
-using IndexField = Umbraco.Cms.Search.Core.Models.Indexing.IndexField;
+using HealthStatus = Umbraco.Cms.Core.Search.Indexing.HealthStatus;
 
 namespace Kjac.SearchProvider.Elasticsearch.Services;
 
@@ -335,7 +334,7 @@ internal sealed class ElasticsearchIndexer : ElasticsearchIndexManagingServiceBa
                             td => td
                                 .Field(
                                     FieldName(
-                                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                                         IndexConstants.FieldTypePostfix.Keywords
                                     )
                                 )

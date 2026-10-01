@@ -1,13 +1,14 @@
 ﻿using Elastic.Clients.Elasticsearch;
 using Kjac.SearchProvider.Elasticsearch.Services;
+using Umbraco.Cms.Core.Extensions;
 using Umbraco.Cms.Core.Models;
-using Umbraco.Cms.Search.Core.Extensions;
-using Umbraco.Cms.Search.Core.Models.Indexing;
-using Umbraco.Cms.Search.Core.Models.Searching;
-using Umbraco.Cms.Search.Core.Models.Searching.Faceting;
-using Umbraco.Cms.Search.Core.Models.Searching.Filtering;
-using Umbraco.Cms.Search.Core.Models.Searching.Sorting;
+using Umbraco.Cms.Core.Search.Indexing;
+using Umbraco.Cms.Core.Search.Querying;
+using Umbraco.Cms.Core.Search.Querying.Faceting;
+using Umbraco.Cms.Core.Search.Querying.Filtering;
+using Umbraco.Cms.Core.Search.Querying.Sorting;
 using ExistsResponse = Elastic.Clients.Elasticsearch.IndexManagement.ExistsResponse;
+using HealthStatus = Umbraco.Cms.Core.Search.Indexing.HealthStatus;
 
 namespace Kjac.SearchProvider.Elasticsearch.Tests;
 
@@ -32,7 +33,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
         SearchResult result = await SearchAsync(
             filters: [
                 new KeywordFilter(
-                    Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                     [ids.First().Value.AsKeyword()],
                     false
                 )
@@ -51,7 +52,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
         result = await SearchAsync(
             filters: [
                 new KeywordFilter(
-                    Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                     [ids.First().Value.AsKeyword()],
                     false
                 )
@@ -76,7 +77,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
             SearchResult result = await SearchAsync(
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         [ids[$"{i}:root"].AsKeyword()],
                         false
                     )
@@ -105,7 +106,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
             SearchResult result = await SearchAsync(
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         [ids[$"{i}:root"].AsKeyword()],
                         false
                     )
@@ -138,7 +139,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
         Assert.Multiple(() =>
         {
             Assert.That(metadata.DocumentCount, Is.EqualTo(ids.Count));
-            Assert.That(metadata.HealthStatus, Is.EqualTo(Umbraco.Cms.Search.Core.Models.Indexing.HealthStatus.Healthy));
+            Assert.That(metadata.HealthStatus, Is.EqualTo(HealthStatus.Healthy));
         });
 
         await Indexer.ResetAsync(IndexAlias);
@@ -147,7 +148,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
         Assert.Multiple(() =>
         {
             Assert.That(metadata.DocumentCount, Is.Zero);
-            Assert.That(metadata.HealthStatus, Is.EqualTo(Umbraco.Cms.Search.Core.Models.Indexing.HealthStatus.Empty));
+            Assert.That(metadata.HealthStatus, Is.EqualTo(HealthStatus.Empty));
         });
     }
 
@@ -164,7 +165,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
             [new Variation(Culture: "en-US", Segment: null)],
             [
                 new IndexField(
-                    Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                     new IndexValue { Keywords = [id.AsKeyword()] },
                     Culture: null,
                     Segment: null
@@ -179,7 +180,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
             culture: "en-US",
             filters: [
                 new KeywordFilter(
-                    Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                     [id.AsKeyword()],
                     false
                 )
@@ -198,7 +199,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
             ],
             [
                 new IndexField(
-                    Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                     new IndexValue { Keywords = [id.AsKeyword()] },
                     Culture: null,
                     Segment: null
@@ -215,7 +216,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
                 culture: culture,
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         [id.AsKeyword()],
                         false
                     )
@@ -244,7 +245,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
             ],
             [
                 new IndexField(
-                    Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                     new IndexValue { Keywords = [id.AsKeyword()] },
                     Culture: null,
                     Segment: null
@@ -261,7 +262,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
                 culture: culture,
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         [id.AsKeyword()],
                         false
                     )
@@ -278,7 +279,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
             [new Variation(Culture: "en-US", Segment: null)],
             [
                 new IndexField(
-                    Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                    Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                     new IndexValue { Keywords = [id.AsKeyword()] },
                     Culture: null,
                     Segment: null
@@ -295,7 +296,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
                 culture: culture,
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         [id.AsKeyword()],
                         false
                     )
@@ -327,7 +328,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
                 [new Variation(Culture: null, Segment: null)],
                 [
                     new IndexField(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         new IndexValue { Keywords = [rootId.AsKeyword()] },
                         Culture: null,
                         Segment: null
@@ -343,7 +344,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
                 [new Variation(Culture: null, Segment: null)],
                 [
                     new IndexField(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         new IndexValue { Keywords = [rootId.AsKeyword(), childId.AsKeyword()] },
                         Culture: null,
                         Segment: null
@@ -359,7 +360,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
                 [new Variation(Culture: null, Segment: null)],
                 [
                     new IndexField(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         new IndexValue { Keywords = [rootId.AsKeyword(), childId.AsKeyword(), grandchildId.AsKeyword()] },
                         Culture: null,
                         Segment: null
@@ -376,7 +377,7 @@ public class ElasticsearchIndexerTests : ElasticsearchTestBase
             SearchResult result = await SearchAsync(
                 filters: [
                     new KeywordFilter(
-                        Umbraco.Cms.Search.Core.Constants.FieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
                         [ids[$"{i}:root"].AsKeyword()],
                         false
                     )

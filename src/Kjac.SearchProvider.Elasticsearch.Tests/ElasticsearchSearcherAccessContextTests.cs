@@ -1,7 +1,7 @@
 ﻿using Kjac.SearchProvider.Elasticsearch.Services;
 using Umbraco.Cms.Core.Models;
-using Umbraco.Cms.Search.Core.Models.Indexing;
-using Umbraco.Cms.Search.Core.Models.Searching;
+using Umbraco.Cms.Core.Search.Indexing;
+using Umbraco.Cms.Core.Search.Querying;
 
 namespace Kjac.SearchProvider.Elasticsearch.Tests;
 
