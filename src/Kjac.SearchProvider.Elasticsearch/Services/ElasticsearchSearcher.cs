@@ -54,7 +54,8 @@ internal sealed partial class ElasticsearchSearcher : ElasticsearchServiceBase, 
         AccessContext? accessContext = null,
         int skip = 0,
         int take = 10,
-        int maxSuggestions = 0)
+        int maxSuggestions = 0,
+        CancellationToken cancellationToken = default)
     {
         if (query is null && filters is null && facets is null && sorters is null)
         {
@@ -227,7 +228,8 @@ internal sealed partial class ElasticsearchSearcher : ElasticsearchServiceBase, 
                 .Fields(
                     new FieldAndFormat { Field = IndexConstants.FieldNames.Key },
                     new FieldAndFormat { Field = IndexConstants.FieldNames.ObjectType }
-                )
+                ),
+            cancellationToken
         );
 
         if (result.IsValidResponse is false)

@@ -210,7 +210,8 @@ public class ElasticsearchSuggestionTests : ElasticsearchTestBase
             UmbracoObjectTypes.Document,
             [new Variation(Culture: null, Segment: null)],
             fields,
-            protection
+            protection,
+            TestContext.CurrentContext.CancellationToken
         );
     }
 
@@ -229,13 +230,14 @@ public class ElasticsearchSuggestionTests : ElasticsearchTestBase
                 new IndexField(FieldTitle, new IndexValue { TextsR1 = [englishTitle] }, Culture: "en-US", Segment: null),
                 new IndexField(FieldTitle, new IndexValue { TextsR1 = [danishTitle] }, Culture: "da-DK", Segment: null)
             ],
-            null
+            null,
+            TestContext.CurrentContext.CancellationToken
         );
     }
 
     private async Task EnsureIndex()
     {
         await DeleteIndex(IndexAlias);
-        await GetRequiredService<IElasticsearchIndexManager>().EnsureAsync(IndexAlias);
+        await GetRequiredService<IElasticsearchIndexManager>().EnsureAsync(IndexAlias, TestContext.CurrentContext.CancellationToken);
     }
 }

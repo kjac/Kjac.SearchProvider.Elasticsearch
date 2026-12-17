@@ -44,7 +44,7 @@ public partial class ElasticsearchSearcherTests : ElasticsearchTestBase
                 [new Variation(Culture: null, Segment: null)],
                 [
                     new IndexField(
-                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                         new IndexValue { Keywords = [id.AsKeyword()], },
                         Culture: null,
                         Segment: null
@@ -121,7 +121,8 @@ public partial class ElasticsearchSearcherTests : ElasticsearchTestBase
                         Segment: null
                     ),
                 ],
-                null
+                null,
+                TestContext.CurrentContext.CancellationToken
             );
         }
 
@@ -164,7 +165,7 @@ public partial class ElasticsearchSearcherTests : ElasticsearchTestBase
     {
         await DeleteIndex(IndexAlias);
 
-        await GetRequiredService<IElasticsearchIndexManager>().EnsureAsync(IndexAlias);
+        await GetRequiredService<IElasticsearchIndexManager>().EnsureAsync(IndexAlias, TestContext.CurrentContext.CancellationToken);
     }
 
     private DateTimeOffset StartDate()

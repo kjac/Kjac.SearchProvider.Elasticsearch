@@ -46,7 +46,8 @@ internal sealed class ElasticsearchIndexer : ElasticsearchIndexManagingServiceBa
         UmbracoObjectTypes objectType,
         IEnumerable<Variation> variations,
         IEnumerable<IndexField> fields,
-        ContentProtection? protection)
+        ContentProtection? protection,
+        CancellationToken cancellationToken)
     {
         if (ShouldNotManipulateIndexes())
         {
@@ -315,7 +316,7 @@ internal sealed class ElasticsearchIndexer : ElasticsearchIndexManagingServiceBa
         }
     }
 
-    public async Task DeleteAsync(string indexAlias, IEnumerable<Guid> ids)
+    public async Task DeleteAsync(string indexAlias, IEnumerable<Guid> ids, CancellationToken cancellationToken)
     {
         if (ShouldNotManipulateIndexes())
         {
@@ -334,7 +335,7 @@ internal sealed class ElasticsearchIndexer : ElasticsearchIndexManagingServiceBa
                             td => td
                                 .Field(
                                     FieldName(
-                                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                                         IndexConstants.FieldTypePostfix.Keywords
                                     )
                                 )
@@ -351,15 +352,15 @@ internal sealed class ElasticsearchIndexer : ElasticsearchIndexManagingServiceBa
         }
     }
 
-    public async Task ResetAsync(string indexAlias)
-        => await _indexManager.ResetAsync(indexAlias);
+    public async Task ResetAsync(string indexAlias, CancellationToken cancellationToken)
+        => await _indexManager.ResetAsync(indexAlias, cancellationToken);
 
-    public async Task<IndexMetadata> GetMetadataAsync(string indexAlias)
+    public async Task<IndexMetadata> GetMetadataAsync(string indexAlias, CancellationToken cancellationToken)
     {
         indexAlias = _indexAliasResolver.Resolve(indexAlias);
 
         Indices indices = indexAlias;
-        IndicesStatsResponse statsResponse = await _clientFactory.GetClient().Indices.StatsAsync(indices, _ => {}, CancellationToken.None);
+        IndicesStatsResponse statsResponse = await _clientFactory.GetClient().Indices.StatsAsync(indices, _ => {}, cancellationToken);
 
         if (statsResponse.IsValidResponse && statsResponse.Indices?.TryGetValue(indexAlias, out IndicesStats? indexStats) is true)
         {

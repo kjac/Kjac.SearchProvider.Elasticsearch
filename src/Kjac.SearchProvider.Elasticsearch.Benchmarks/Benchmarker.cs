@@ -156,7 +156,7 @@ public class Benchmarker
 
     private async Task SeedDatabase()
     {
-        await _indexer.ResetAsync(IndexAlias);
+        await _indexer.ResetAsync(IndexAlias, CancellationToken.None);
 
         Console.WriteLine();
         Console.WriteLine("Seeding the test data...");
@@ -193,7 +193,7 @@ public class Benchmarker
                 [new Variation(Culture: culture, Segment: null)],
                 [
                     new IndexField(
-                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                         new IndexValue { Keywords = [id.AsKeyword()] },
                         Culture: null,
                         Segment: null
@@ -243,7 +243,8 @@ public class Benchmarker
                         Segment: null
                     ),
                 ],
-                null
+                null,
+                CancellationToken.None
             );
         }
         _searchTerms = _searchTerms.Distinct().Take(100).ToList();

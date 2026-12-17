@@ -29,7 +29,7 @@ public class ElasticsearchCustomEnvironmentTest : ElasticsearchTestBase
     {
         ElasticsearchClient client = GetRequiredService<IElasticsearchClientFactory>().GetClient();
 
-        await IndexManager.EnsureAsync(IndexAlias);
+        await IndexManager.EnsureAsync(IndexAlias, CancellationToken.None);
 
         ExistsResponse existsResponse = await client.Indices.ExistsAsync(EnvironmentIndexAlias());
         Assert.That(existsResponse.Exists, Is.True);
@@ -40,7 +40,7 @@ public class ElasticsearchCustomEnvironmentTest : ElasticsearchTestBase
     {
         ElasticsearchClient client = GetRequiredService<IElasticsearchClientFactory>().GetClient();
 
-        await IndexManager.ResetAsync(IndexAlias);
+        await IndexManager.ResetAsync(IndexAlias, CancellationToken.None);
 
         ExistsResponse existsResponse = await client.Indices.ExistsAsync(EnvironmentIndexAlias());
         Assert.That(existsResponse.Exists, Is.True);

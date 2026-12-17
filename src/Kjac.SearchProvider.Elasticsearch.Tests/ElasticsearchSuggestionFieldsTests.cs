@@ -36,7 +36,8 @@ public class ElasticsearchSuggestionFieldsTests : ElasticsearchTestBase
                 new IndexField(FieldTitle, new IndexValue { TextsR1 = ["alpha title"] }, Culture: null, Segment: null),
                 new IndexField(FieldBody, new IndexValue { TextsR1 = ["beta content"] }, Culture: null, Segment: null)
             ],
-            null
+            null,
+            TestContext.CurrentContext.CancellationToken
         );
 
         await WaitForIndexingOperationsToCompleteAsync();
@@ -73,6 +74,6 @@ public class ElasticsearchSuggestionFieldsTests : ElasticsearchTestBase
     private async Task EnsureIndex()
     {
         await DeleteIndex(IndexAlias);
-        await GetRequiredService<IElasticsearchIndexManager>().EnsureAsync(IndexAlias);
+        await GetRequiredService<IElasticsearchIndexManager>().EnsureAsync(IndexAlias, TestContext.CurrentContext.CancellationToken);
     }
 }

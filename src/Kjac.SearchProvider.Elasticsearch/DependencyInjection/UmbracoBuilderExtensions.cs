@@ -21,23 +21,23 @@ public static class UmbracoBuilderExtensions
             {
                 // register Elasticsearch indexes for draft and published content
                 options.RegisterElasticsearchContentIndex<IDraftContentChangeStrategy>(
-                    CoreConstants.IndexAliases.DraftContent,
+                    CoreConstants.Search.IndexAliases.DraftContent,
                     UmbracoObjectTypes.Document
                 );
                 options.RegisterElasticsearchContentIndex<IPublishedContentChangeStrategy>(
-                    CoreConstants.IndexAliases.PublishedContent,
+                    CoreConstants.Search.IndexAliases.PublishedContent,
                     UmbracoObjectTypes.Document
                 );
 
                 // register Elasticsearch index for media
                 options.RegisterElasticsearchContentIndex<IDraftContentChangeStrategy>(
-                    CoreConstants.IndexAliases.DraftMedia,
+                    CoreConstants.Search.IndexAliases.DraftMedia,
                     UmbracoObjectTypes.Media
                 );
 
                 // register Elasticsearch index for members
                 options.RegisterElasticsearchContentIndex<IDraftContentChangeStrategy>(
-                    CoreConstants.IndexAliases.DraftMembers,
+                    CoreConstants.Search.IndexAliases.DraftMembers,
                     UmbracoObjectTypes.Member
                 );
             }

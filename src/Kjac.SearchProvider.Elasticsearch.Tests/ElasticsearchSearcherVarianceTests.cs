@@ -44,7 +44,7 @@ public partial class ElasticsearchSearcherVarianceTests : ElasticsearchTestBase
                 ],
                 [
                     new IndexField(
-                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                         new IndexValue { Keywords = [id.AsKeyword()], },
                         Culture: null,
                         Segment: null
@@ -169,7 +169,8 @@ public partial class ElasticsearchSearcherVarianceTests : ElasticsearchTestBase
                         Segment: "seg2"
                     ),
                 ],
-                null
+                null,
+                TestContext.CurrentContext.CancellationToken
             );
 
             id = Guid.NewGuid();
@@ -184,7 +185,7 @@ public partial class ElasticsearchSearcherVarianceTests : ElasticsearchTestBase
                 ],
                 [
                     new IndexField(
-                        Umbraco.Cms.Core.Constants.IndexFieldNames.PathIds,
+                        Umbraco.Cms.Core.Constants.Search.FieldNames.PathIds,
                         new IndexValue { Keywords = [id.AsKeyword()], },
                         Culture: null,
                         Segment: null
@@ -199,7 +200,8 @@ public partial class ElasticsearchSearcherVarianceTests : ElasticsearchTestBase
                         Segment: null
                     ),
                 ],
-                null
+                null,
+                TestContext.CurrentContext.CancellationToken
             );
         }
 
@@ -242,7 +244,7 @@ public partial class ElasticsearchSearcherVarianceTests : ElasticsearchTestBase
     {
         await DeleteIndex(IndexAlias);
 
-        await GetRequiredService<IElasticsearchIndexManager>().EnsureAsync(IndexAlias);
+        await GetRequiredService<IElasticsearchIndexManager>().EnsureAsync(IndexAlias, TestContext.CurrentContext.CancellationToken);
     }
 
     private DateTimeOffset StartDate()

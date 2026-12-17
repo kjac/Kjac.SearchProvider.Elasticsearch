@@ -28,7 +28,8 @@ public class ElasticsearchSuggestionsDisabledTests : ElasticsearchTestBase
             [
                 new IndexField("title", new IndexValue { TextsR1 = ["gamma ray"] }, Culture: null, Segment: null)
             ],
-            null
+            null,
+            TestContext.CurrentContext.CancellationToken
         );
 
         await WaitForIndexingOperationsToCompleteAsync();
@@ -50,6 +51,6 @@ public class ElasticsearchSuggestionsDisabledTests : ElasticsearchTestBase
     private async Task EnsureIndex()
     {
         await DeleteIndex(IndexAlias);
-        await GetRequiredService<IElasticsearchIndexManager>().EnsureAsync(IndexAlias);
+        await GetRequiredService<IElasticsearchIndexManager>().EnsureAsync(IndexAlias, TestContext.CurrentContext.CancellationToken);
     }
 }

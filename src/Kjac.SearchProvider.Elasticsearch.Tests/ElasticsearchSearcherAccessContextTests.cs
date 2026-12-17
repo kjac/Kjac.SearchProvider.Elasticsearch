@@ -40,7 +40,8 @@ public class ElasticsearchSearcherAccessContextTests : ElasticsearchTestBase
                     ? null
                     : i > 50
                         ? new ContentProtection([_groupId])
-                        : new ContentProtection([_principalId])
+                        : new ContentProtection([_principalId]),
+                TestContext.CurrentContext.CancellationToken
             );
         }
 
@@ -113,6 +114,6 @@ public class ElasticsearchSearcherAccessContextTests : ElasticsearchTestBase
     {
         await DeleteIndex(IndexAlias);
 
-        await GetRequiredService<IElasticsearchIndexManager>().EnsureAsync(IndexAlias);
+        await GetRequiredService<IElasticsearchIndexManager>().EnsureAsync(IndexAlias, TestContext.CurrentContext.CancellationToken);
     }
 }
